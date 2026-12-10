@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abschlussprüfung 2026 (FOR) – Mathematik Klasse 10, B-Kurs/FOR-Klasse, alle 7 Aufgaben mit Selbstkontrolle</title>
+<style>
+  :root{
+    --paper:#fdfdfb; --grid:#e3ebf5; --ink:#1d2433; --blue:#1f4fa3; --blue-soft:#e8eefa;
+    --red:#c22f3a; --red-soft:#fbe9ea; --green:#2c7a4b; --green-soft:#e5f3ea; --muted:#5d6678; --line:#c9d3e2;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background-color:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:22px 22px;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:28px 18px 80px}
+  header h1{font-family:Georgia,"Times New Roman",serif;font-size:2rem;line-height:1.2;margin:0 0 6px;color:var(--blue)}
+  header p{margin:0 0 6px;color:var(--muted)}
+  .bar{position:sticky;top:0;z-index:5;background:rgba(253,253,251,.96);border-bottom:2px solid var(--blue);
+       margin:18px -18px 22px;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .meter{flex:1;min-width:160px;height:12px;background:var(--blue-soft);border-radius:6px;overflow:hidden}
+  .meter span{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+  .score{font-weight:600;white-space:nowrap}
+  .task{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:6px;
+        padding:16px 18px 14px;margin:0 0 18px}
+  .task.done{border-left-color:var(--green)}
+  .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .num{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:var(--blue)}
+  .src{font-size:.82rem;color:var(--muted);text-align:right}
+  .q{margin:2px 0 10px}
+  .field{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+  input[type=text]{font:inherit;font-size:1.05rem;padding:7px 10px;width:150px;border:none;border-bottom:2px solid var(--blue);
+        background:var(--blue-soft);border-radius:4px 4px 0 0;color:var(--blue)}
+  input.wide{width:min(100%,320px)}
+  input[type=text]:focus{outline:3px solid #9fb8e6;outline-offset:1px}
+  input.ok{border-bottom-color:var(--green);background:var(--green-soft);color:var(--green)}
+  input.no{border-bottom-color:var(--red);background:var(--red-soft);color:var(--red)}
+  .unit{color:var(--muted)}
+  .mc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .mc button{font:inherit;padding:7px 14px;border:2px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--ink)}
+  .mc button[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:600}
+  .mc button.ok{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+  .mc button.no{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .btn{font:inherit;font-size:.95rem;padding:7px 14px;border-radius:6px;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:#fff}
+  .btn.ghost{background:#fff;color:var(--blue)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn:focus-visible,.mc button:focus-visible{outline:3px solid #9fb8e6;outline-offset:2px}
+  .fb{margin-top:8px;font-weight:600;min-height:1.2em}
+  .fb.ok{color:var(--green)} .fb.no{color:var(--red)}
+  .box{margin-top:10px;padding:12px 14px;border-radius:6px;font-size:.97rem}
+  .tip{background:#fff8e1;border:1px dashed #d9b44a}
+  .sol{background:var(--green-soft);border:1px solid #b9dcc6}
+  .sol h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+  .sol .alt{margin-top:8px;padding-top:8px;border-top:1px dashed #9ccab0}
+  .calc{font-family:Georgia,serif;font-size:1.02rem}
+  table.wt{border-collapse:collapse;margin:6px 0}
+  table.wt td,table.wt th{border:1px solid var(--line);padding:4px 12px;text-align:center}
+  svg{max-width:100%;height:auto}
+  .end{background:#fff;border:2px solid var(--blue);border-radius:8px;padding:18px;margin-top:26px}
+  .end h2{font-family:Georgia,serif;margin:0 0 8px;color:var(--blue)}
+  footer{margin-top:30px;font-size:.82rem;color:var(--muted)}
+  @media (max-width:520px){ body{font-size:16px} header h1{font-size:1.6rem} .head{flex-direction:column;gap:0} .src{text-align:left} }
+  @media (prefers-reduced-motion:reduce){ .meter span{transition:none} }
+  @media print{ .bar,.actions,.fb{display:none} body{background:none} .task{break-inside:avoid} }
+
+  .btn.ws{border-color:#c9a600;color:#7a6400;background:#fffbe6}
+  .fab{position:fixed;right:14px;bottom:14px;z-index:30;display:flex;flex-direction:column;gap:10px}
+  .fab button{font:inherit;font-size:.95rem;font-weight:600;padding:10px 14px;border-radius:24px;border:2px solid var(--blue);
+       background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.2);cursor:pointer}
+  .fab button.wsb{background:#fffbe6;color:#7a6400;border-color:#c9a600}
+  .panel{position:fixed;z-index:40;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:#fff;border-top:3px solid var(--blue);
+       box-shadow:0 -6px 20px rgba(0,0,0,.25);border-radius:14px 14px 0 0;padding:12px 16px 18px}
+  .panel[hidden]{display:none}
+  .panel .ph{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-12px;background:#fff;padding:6px 0 8px;margin-top:-6px}
+  .panel .ph h3{margin:0;font-family:Georgia,serif;color:var(--blue)}
+  .panel .x{font:inherit;font-size:1.3rem;border:none;background:none;cursor:pointer;color:var(--muted)}
+  #wsPanel{border-top-color:#c9a600}
+  .wsg h4{margin:14px 0 6px;color:#7a6400;font-size:1rem}
+  .wsk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+  .karte{background:#fffbe6;border:1px solid #e3d27a;border-radius:8px;padding:8px 10px;font-size:.93rem;line-height:1.45}
+  .karte.hl{outline:3px solid #c9a600}
+  .karte .kt{font-weight:700} .karte .zu{font-weight:400;color:#7a6400;font-size:.82rem}
+  .karte .bild{float:right;margin-left:6px} .karte svg text{font-family:Arial,sans-serif}
+  .wsfilter{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
+  .wsfilter button{font:inherit;font-size:.85rem;padding:4px 10px;border-radius:14px;border:1px solid #c9a600;background:#fff;color:#7a6400;cursor:pointer}
+  .wsfilter button[aria-pressed=true]{background:#c9a600;color:#fff}
+  #calcPanel{max-width:420px;margin:0 auto}
+  @media(min-width:700px){ #calcPanel{left:auto;right:14px;bottom:14px;border-radius:14px;border:3px solid var(--blue)} }
+  .cdisp{border:2px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:8px;background:var(--blue-soft)}
+  .cexpr{min-height:1.4em;font-size:1.05rem;word-break:break-all;color:var(--ink)}
+  .cres{min-height:1.4em;font-size:1.5rem;font-weight:700;text-align:right;color:var(--blue)}
+  .ckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .ckeys button{font:inherit;font-size:1.05rem;padding:10px 0;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .ckeys button.op{background:var(--blue-soft);color:var(--blue);font-weight:600}
+  .ckeys button.fn{background:#f3f4f7;font-size:.92rem}
+  .ckeys button.eq{background:var(--blue);color:#fff;font-weight:700}
+  .ckeys button.cl{background:var(--red-soft);color:var(--red);font-weight:600}
+  .cfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:.85rem;color:var(--muted)}
+  .wrap{padding-bottom:130px}
+  @media print{ .fab,.panel{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Abschlussprüfung 2026 (FOR)</h1>
+    <p>Mathematik Klasse 10, B-Kurs/FOR-Klasse, alle 7 Aufgaben mit Selbstkontrolle</p>
+    <p>Rechne zuerst auf deinem Extrablatt. Trag dann hier deine Ergebnisse ein und tippe auf Prüfen. Unten rechts findest du den Taschenrechner und den Wissensspeicher. Bei jeder Aufgabe zeigt dir der Knopf Wissensspeicher genau das, was du dafür brauchst.</p>
+  </header>
+
+  <div class="bar" role="status" aria-live="polite">
+    <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+    <div class="score" id="score">0 Punkte</div>
+    <button class="btn ghost" id="reset" type="button">Neu starten</button>
+  </div>
+
+  <main id="tasks"></main>
+
+  <section class="end" id="end">
+    <h2>Deine Auswertung</h2>
+    <p id="endText">Bearbeite die Aufgaben und klicke dann hier auf „Auswerten“.</p>
+    <button class="btn" id="evalBtn" type="button">Auswerten</button>
+  </section>
+
+  <footer>Aufgaben aus der schriftlichen Prüfung am Ende der Jahrgangsstufe 10 (Brandenburg, Schuljahr 2025/2026), MBJS. Für den Unterricht aufbereitet. Die Seite speichert keine Eingaben und sendet keine Daten.</footer>
+</div>
+
+
+<div class="fab" id="fab">
+  <button type="button" class="wsb" id="openWs">💡 Wissensspeicher</button>
+  <button type="button" id="openCalc">🧮 Taschenrechner</button>
+</div>
+<div class="panel" id="wsPanel" hidden role="dialog" aria-label="Wissensspeicher">
+  <div class="ph"><h3>💡 Wissensspeicher</h3><button class="x" type="button" data-close="wsPanel" aria-label="Schließen">✕</button></div>
+  <div class="wsfilter" id="wsFilter"></div>
+  <div id="wsBody"></div>
+</div>
+<div class="panel" id="calcPanel" hidden role="dialog" aria-label="Taschenrechner">
+  <div class="ph"><h3>🧮 Taschenrechner</h3><button class="x" type="button" data-close="calcPanel" aria-label="Schließen">✕</button></div>
+  <div class="cdisp"><div class="cexpr" id="cExpr"></div><div class="cres" id="cRes">0</div></div>
+  <div class="ckeys" id="cKeys"></div>
+  <div class="cfoot"><span>Winkel in Grad (DEG)</span><button class="btn ghost" type="button" id="cTake">Ergebnis ins Antwortfeld</button></div>
+</div>
+
+<script>
+/* Aufgabentypen:
+   "num"  Zahlenfeld, accept = Liste akzeptierter Zahlen (z. B. Rundungsvarianten, andere Einheiten)
+   "mc"   Auswahl, options = Liste, correct = Index der richtigen Option
+   "text" Kurzantwort, accept = Liste akzeptierter Wörter/Begriffe (Groß-/Kleinschreibung egal)
+   Optional pro Aufgabe: fig (SVG/HTML), points (Gesamtpunkte, nur bei komplett richtig), alt (Auch-richtig-Hinweis) */
+const T = [
+ {
+  "nr": "1a",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Geben Sie 30 % von 70 € an.",
+  "parts": [
+   {
+    "type": "num",
+    "unit": "€",
+    "accept": [
+     21
+    ]
+   }
+  ],
+  "tip": "Prozentwert W = G · p %. 30 % ist dasselbe wie 0,3.",
+  "sol": "<p class=\"calc\">W = 70 € · 0,3<br>W = <b>21 €</b></p>"
+ },
+ {
+  "nr": "1b",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "In welcher Abbildung entspricht die grau markierte Fläche einem Anteil von 1/3?",
+  "parts": [
+   {
+    "type": "mc",
+    "options": [
+     "1. Abbildung (Rechteck)",
+     "2. Abbildung (Quadrat aus 4 Teilen)",
+     "3. Abbildung (Parallelogramm)",
+     "4. Abbildung (Kreis)"
+    ],
+    "correct": 3
+   }
+  ],
+  "tip": "Ein Drittel eines Kreises ist ein Ausschnitt mit 360° : 3 = 120°.",
+  "sol": "<p>Beim Kreis ist ein Ausschnitt von 120° grau, das ist 120° : 360° = <b>1/3</b>. Das Quadrat zeigt 1/4, das Parallelogramm 1/2 und beim Rechteck ist der Streifen deutlich kleiner als ein Drittel.</p>"
+ },
+ {
+  "nr": "1c",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Kreuzen Sie die zutreffende Eigenschaft an. In jedem Trapez …",
+  "parts": [
+   {
+    "type": "mc",
+    "options": [
+     "sind alle Winkel gleich groß.",
+     "gibt es ein Paar paralleler Seiten.",
+     "sind alle Seiten gleich lang."
+    ],
+    "correct": 1
+   }
+  ],
+  "tip": "Ein Trapez ist ein Viereck mit (mindestens) einem Paar paralleler Seiten.",
+  "sol": "<p>In jedem Trapez <b>gibt es ein Paar paralleler Seiten</b>. Gleiche Winkel oder gleiche Seiten gibt es nur in Sonderfällen.</p>"
+ },
+ {
+  "nr": "1d",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Setzen Sie das richtige Zeichen ein.<br>3,5 m ☐ 35 cm",
+  "parts": [
+   {
+    "type": "mc",
+    "options": [
+     "&lt;",
+     "=",
+     "&gt;"
+    ],
+    "correct": 2
+   }
+  ],
+  "tip": "Rechne in dieselbe Einheit um. 1 m = 100 cm.",
+  "sol": "<p class=\"calc\">3,5 m = 350 cm<br>350 cm &gt; 35 cm, also <b>3,5 m &gt; 35 cm</b></p>"
+ },
+ {
+  "nr": "1e",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Welche Wertetabelle passt zur Funktionsgleichung y = 3x²?",
+  "parts": [
+   {
+    "type": "mc",
+    "options": [
+     "1. Tabelle (y: 12, 3, 0, 3, 12)",
+     "2. Tabelle (y: −6, −3, 0, 3, 6)",
+     "3. Tabelle (y: 4, 1, 0, 1, 4)"
+    ],
+    "correct": 0
+   }
+  ],
+  "tip": "Setze x = −2 ein. Erst quadrieren, dann mal 3.",
+  "sol": "<p class=\"calc\">x = −2: y = 3 · (−2)² = 3 · 4 = 12<br>x = −1: y = 3 · 1 = 3<br>Also passt die <b>1. Tabelle</b>.</p>"
+ },
+ {
+  "nr": "1f",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Geben Sie das Volumen eines Würfels mit der Kantenlänge a = 3 cm an.",
+  "parts": [
+   {
+    "type": "num",
+    "unit": "cm³",
+    "accept": [
+     27
+    ]
+   }
+  ],
+  "tip": "Volumen Würfel: V = a · a · a = a³",
+  "sol": "<p class=\"calc\">V = 3 cm · 3 cm · 3 cm<br>V = <b>27 cm³</b></p>"
+ },
+ {
+  "nr": "1g",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Gegeben ist der Term 5 · (x − 3).<br>Geben Sie den Wert des Terms für x = −2 an.",
+  "parts": [
+   {
+    "type": "num",
+    "accept": [
+     -25
+    ]
+   }
+  ],
+  "tip": "Setze −2 für x ein und rechne zuerst die Klammer aus.",
+  "sol": "<p class=\"calc\">5 · (−2 − 3)<br>= 5 · (−5)<br>= <b>−25</b></p>"
+ },
+ {
+  "nr": "1h",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Ein Rechteck hat eine Länge von a = 3,5 cm und eine Breite von b = 1,5 cm.<br>Geben Sie den Umfang des Rechtecks an.",
+  "parts": [
+   {
+    "type": "num",
+    "unit": "cm",
+    "accept": [
+     10
+    ]
+   }
+  ],
+  "tip": "Umfang Rechteck: u = 2 · a + 2 · b",
+  "sol": "<p class=\"calc\">u = 2 · 3,5 cm + 2 · 1,5 cm<br>u = 7 cm + 3 cm<br>u = <b>10 cm</b></p>"
+ },
+ {
+  "nr": "1i",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Die Abbildung zeigt ein Parallelogramm (75° unten links, β unten rechts).<br>Geben Sie die Größe des Winkels β an.",
+  "parts": [
+   {
+    "type": "num",
+    "unit": "°",
+    "accept": [
+     105
+    ]
+   }
+  ],
+  "tip": "Im Parallelogramm ergeben zwei benachbarte Winkel zusammen 180°.",
+  "sol": "<p class=\"calc\">β = 180° − 75°<br>β = <b>105°</b></p>"
+ },
+ {
+  "nr": "1j",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Mit welcher Gleichung kann die Länge der Seite w des abgebildeten Dreiecks berechnet werden? (Der rechte Winkel liegt zwischen u und v.)",
+  "parts": [
+   {
+    "type": "mc",
+    "options": [
+     "w = √(v² − u²)",
+     "w = √(u² − v²)",
+     "w = √(u² + v²)"
+    ],
+    "correct": 2
+   }
+  ],
+  "tip": "Satz des Pythagoras. Die Hypotenuse liegt dem rechten Winkel gegenüber.",
+  "sol": "<p>w liegt dem rechten Winkel gegenüber, ist also die Hypotenuse.</p><p class=\"calc\">w² = u² + v²<br><b>w = √(u² + v²)</b></p>"
+ },
+ {
+  "nr": "2a",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Turm: h = 25,0 m, r = 4,7 m, s = 8,6 m.<br>Berechnen Sie das Volumen des zylinderförmigen Teils des Turms.",
+  "parts": [
+   {
+    "type": "num",
+    "unit": "m³",
+    "accept": [
+     1734.94,
+     1734.9,
+     1735,
+     1734.07,
+     1734.1
+    ],
+    "tol": 0.011
+   }
+  ],
+  "tip": "Volumen Zylinder: V = π · r² · h",
+  "sol": "<p class=\"calc\">V = π · r² · h<br>V = π · (4,7 m)² · 25,0 m<br>V = π · 22,09 m² · 25,0 m<br>V ≈ <b>1734,94 m³</b></p>",
+  "alt": "Auch richtig: 1735 m³ oder mit π ≈ 3,14 gerechnet 1734,07 m³",
+  "points": 2
+ },
+ {
+  "nr": "2b",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Das Dach (Kegel) wird mit Dachziegeln gedeckt. 1 m² Dachziegel kostet 20,00 €.<br>Berechnen Sie die Kosten für die benötigten Dachziegel.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "Dachfläche (Mantelfläche):",
+    "unit": "m²",
+    "accept": [
+     126.98,
+     127,
+     126.92
+    ],
+    "tol": 0.011
+   },
+   {
+    "type": "num",
+    "label": "Kosten:",
+    "unit": "€",
+    "accept": [
+     2539.66,
+     2539.6,
+     2540,
+     2538.38,
+     2538.4
+    ],
+    "tol": 0.011
+   }
+  ],
+  "tip": "Gedeckt wird nur die Mantelfläche des Kegels: M = π · r · s. Danach mal 20 €.",
+  "sol": "<p class=\"calc\">M = π · r · s<br>M = π · 4,7 m · 8,6 m<br>M ≈ 126,98 m²<br>Kosten = 126,98 · 20,00 €<br>Kosten ≈ <b>2539,66 €</b></p>",
+  "alt": "Auch richtig: 2539,60 € (mit gerundeter Fläche) oder 2538,38 € (mit π ≈ 3,14)",
+  "points": 3
+ },
+ {
+  "nr": "2c",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Bestimmen Sie die Gesamthöhe des Turms.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "Höhe des Kegeldachs:",
+    "unit": "m",
+    "accept": [
+     7.2,
+     7.202
+    ],
+    "tol": 0.011
+   },
+   {
+    "type": "num",
+    "label": "Gesamthöhe:",
+    "unit": "m",
+    "accept": [
+     32.2,
+     32.202
+    ],
+    "tol": 0.011
+   }
+  ],
+  "tip": "Im Kegel bilden Höhe, Radius und Mantellinie s ein rechtwinkliges Dreieck. s ist die Hypotenuse.",
+  "sol": "<p class=\"calc\">h<sub>K</sub>² + r² = s²<br>h<sub>K</sub>² + (4,7 m)² = (8,6 m)²<br>h<sub>K</sub>² + 22,09 m² = 73,96 m² &nbsp;| − 22,09 m²<br>h<sub>K</sub>² = 51,87 m² &nbsp;| √<br>h<sub>K</sub> ≈ 7,20 m<br>Gesamthöhe = 25,0 m + 7,20 m ≈ <b>32,2 m</b></p>",
+  "points": 3
+ },
+ {
+  "nr": "2d",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Ein Zylinder und ein Kegel haben die gleiche Höhe h.<br>Aussage: „Wenn der Radius des Kegels dreimal so groß ist wie der Radius des Zylinders, dann haben der Kegel und der Zylinder das gleiche Volumen.“<br>Untersuchen Sie rechnerisch, ob diese Aussage richtig ist.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "Das Kegelvolumen ist dann so oft so groß wie das Zylindervolumen:",
+    "unit": "mal",
+    "accept": [
+     3
+    ]
+   },
+   {
+    "type": "mc",
+    "options": [
+     "Die Aussage ist richtig.",
+     "Die Aussage ist falsch."
+    ],
+    "correct": 1
+   }
+  ],
+  "tip": "Volumen Kegel: V = 1/3 · π · r² · h. Setze für den Kegelradius 3r ein. (3r)² = 9r²",
+  "sol": "<p class=\"calc\">V<sub>Zylinder</sub> = π · r² · h<br>V<sub>Kegel</sub> = 1/3 · π · (3r)² · h<br>V<sub>Kegel</sub> = 1/3 · π · 9r² · h<br>V<sub>Kegel</sub> = 3 · π · r² · h<br>Das Kegelvolumen ist dreimal so groß. Die Aussage ist <b>falsch</b>.</p>",
+  "alt": "Auch richtig: mit Beispielzahlen nachgerechnet, z. B. r = 1 und h = 1",
+  "points": 3
+ },
+ {
+  "nr": "3a",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Benzinpreise (€ pro Liter): Mo 1,77 | Di 1,78 | Mi 1,77 | Do 1,79 | Fr 1,84 | Sa 1,82 | So 1,85<br>Geben Sie die Spannweite der Benzinpreise an.",
+  "parts": [
+   {
+    "type": "num",
+    "unit": "€ pro Liter",
+    "accept": [
+     0.08
+    ]
+   }
+  ],
+  "tip": "Spannweite = größter Wert − kleinster Wert",
+  "sol": "<p class=\"calc\">Spannweite = 1,85 € − 1,77 €<br>Spannweite = <b>0,08 € pro Liter</b></p>"
+ },
+ {
+  "nr": "3b",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Ein Kunde behauptet, dass die Tankstelle von Montag bis Freitag einen durchschnittlichen Benzinpreis von unter 1,80 € pro Liter anbietet.<br>Zeigen Sie rechnerisch, dass diese Aussage richtig ist.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "Durchschnitt Mo bis Fr:",
+    "unit": "€ pro Liter",
+    "accept": [
+     1.79
+    ]
+   }
+  ],
+  "tip": "Arithmetisches Mittel = Summe aller Werte : Anzahl der Werte. Nur Montag bis Freitag, also 5 Werte.",
+  "sol": "<p class=\"calc\">(1,77 + 1,78 + 1,77 + 1,79 + 1,84) : 5<br>= 8,95 : 5<br>= <b>1,79 €</b><br>1,79 € &lt; 1,80 €, die Aussage stimmt.</p>",
+  "points": 2
+ },
+ {
+  "nr": "3c",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Berechnen Sie, um wie viel Prozent der Benzinpreis von Donnerstag auf Freitag steigt.",
+  "parts": [
+   {
+    "type": "num",
+    "unit": "%",
+    "accept": [
+     2.79,
+     2.8,
+     2.793
+    ],
+    "tol": 0.0011
+   }
+  ],
+  "tip": "Prozentuale Änderung = Unterschied : alter Wert. Der alte Wert ist der Preis vom Donnerstag.",
+  "sol": "<p class=\"calc\">Unterschied: 1,84 € − 1,79 € = 0,05 €<br>p % = 0,05 : 1,79<br>p % ≈ 0,0279 = <b>2,79 %</b></p>",
+  "alt": "Auch richtig: 2,8 % oder über 1,84 : 1,79 ≈ 1,0279, also 102,79 % − 100 %",
+  "points": 2
+ },
+ {
+  "nr": "3d",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Zeichnen Sie die fehlende Säule im Diagramm ein.<br>Kontrolle: Bis zu welchem Wert reicht deine Säule für Sonntag?",
+  "parts": [
+   {
+    "type": "num",
+    "unit": "€",
+    "accept": [
+     1.85
+    ]
+   }
+  ],
+  "tip": "Lies den Sonntagswert in der Tabelle ab.",
+  "sol": "<p>Die Säule für Sonntag reicht bis <b>1,85</b>, also genau bis zur Linie 1,85.</p>"
+ },
+ {
+  "nr": "3e",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Fabio schreibt: „Mein Diagramm zeigt, dass sich die Benzinpreise von Donnerstag auf Freitag mehr als verdoppeln.“<br>Warum entsteht dieser falsche Eindruck?",
+  "parts": [
+   {
+    "type": "mc",
+    "options": [
+     "Die Hochachse beginnt nicht bei 0, sondern bei 1,75 €.",
+     "Die Säulen sind unterschiedlich breit.",
+     "Im Diagramm fehlt die Säule für Sonntag."
+    ],
+    "correct": 0
+   }
+  ],
+  "tip": "Schau dir an, bei welchem Wert die Hochachse beginnt.",
+  "sol": "<p>Die Hochachse beginnt bei 1,75 € und nicht bei 0. Dadurch wirkt die Freitagssäule mehr als doppelt so hoch, obwohl der Preis nur um 0,05 € steigt.</p>"
+ },
+ {
+  "nr": "4a",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Viereck ABCD (Parallelogramm): BC = 32 cm, BF = 13 cm, h = CF steht senkrecht auf der Verlängerung von AB.<br>Berechnen Sie die abgebildete Höhe h.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "h =",
+    "unit": "cm",
+    "accept": [
+     29.24,
+     29.2
+    ],
+    "tol": 0.011
+   }
+  ],
+  "tip": "Das Dreieck BFC hat bei F einen rechten Winkel. Die 32 cm liegen gegenüber dem rechten Winkel.",
+  "sol": "<p class=\"calc\">h² + 13² = 32²<br>h² + 169 = 1024 &nbsp;| − 169<br>h² = 855 &nbsp;| √<br>h ≈ <b>29,24 cm</b></p>",
+  "points": 2
+ },
+ {
+  "nr": "4b",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Weisen Sie nach, dass die Größe des Winkels ε etwa 66° beträgt.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "ε ≈",
+    "unit": "°",
+    "accept": [
+     66.03,
+     66.0,
+     66.1,
+     66
+    ],
+    "tol": 0.051
+   }
+  ],
+  "tip": "Im Dreieck BFC: Für ε ist 13 cm die Ankathete und 32 cm die Hypotenuse. Also Kosinus.",
+  "sol": "<p class=\"calc\">cos ε = Ankathete : Hypotenuse<br>cos ε = 13 : 32<br>ε ≈ <b>66,03°</b>, also etwa 66°</p>",
+  "alt": "Auch richtig: mit sin ε = 29,24 : 32 oder tan ε = 29,24 : 13",
+  "points": 2
+ },
+ {
+  "nr": "4c",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Der Winkel zwischen AB und der Diagonale AC beträgt 22°.<br>Bestimmen Sie die Länge der Diagonale AC.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "AC ≈",
+    "unit": "cm",
+    "accept": [
+     78.06,
+     78.1,
+     77.95,
+     77.9
+    ],
+    "tol": 0.011
+   }
+  ],
+  "tip": "Betrachte das große rechtwinklige Dreieck AFC. h liegt dem Winkel 22° gegenüber, AC ist die Hypotenuse.",
+  "sol": "<p class=\"calc\">sin 22° = h : AC<br>sin 22° = 29,24 cm : AC &nbsp;| · AC<br>AC · sin 22° = 29,24 cm &nbsp;| : sin 22°<br>AC ≈ <b>78,06 cm</b></p>",
+  "alt": "Auch richtig: 77,95 cm, wenn mit h ≈ 29,2 cm gerechnet wurde",
+  "points": 3
+ },
+ {
+  "nr": "5a",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "f(x) = −2x + 2. Zeichnen Sie den Graphen von f ins Koordinatensystem.<br>Kontrolle deiner Zeichnung:",
+  "parts": [
+   {
+    "type": "num",
+    "label": "Schnittpunkt mit der y-Achse bei y =",
+    "accept": [
+     2
+    ]
+   },
+   {
+    "type": "num",
+    "label": "Schnittpunkt mit der x-Achse bei x =",
+    "accept": [
+     1
+    ]
+   }
+  ],
+  "tip": "n = 2 ist der y-Achsenabschnitt. Steigung m = −2: 1 Kästchen nach rechts, 2 nach unten.",
+  "sol": "<p>Starte bei (0 | 2). Von dort 1 nach rechts und 2 nach unten, so kommst du zu (1 | 0). Der Graph ist eine fallende Gerade durch <b>(0 | 2) und (1 | 0)</b>, außerdem durch (2 | −2).</p>",
+  "points": 2
+ },
+ {
+  "nr": "5b",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Untersuchen Sie rechnerisch, ob der Punkt P(−4 | 10) auf dem Graphen von f liegt.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "f(−4) =",
+    "accept": [
+     10
+    ]
+   },
+   {
+    "type": "mc",
+    "options": [
+     "P liegt auf dem Graphen.",
+     "P liegt nicht auf dem Graphen."
+    ],
+    "correct": 0
+   }
+  ],
+  "tip": "Punktprobe: Setze x = −4 ein und vergleiche das Ergebnis mit y = 10.",
+  "sol": "<p class=\"calc\">f(−4) = −2 · (−4) + 2<br>f(−4) = 8 + 2<br>f(−4) = 10<br>10 = 10, also <b>liegt P auf dem Graphen</b>.</p>",
+  "points": 2
+ },
+ {
+  "nr": "5c",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "p(x) = (x − 2)² − 2. Geben Sie die Koordinaten des Scheitelpunktes der Parabel p an.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "S( x =",
+    "accept": [
+     2
+    ]
+   },
+   {
+    "type": "num",
+    "label": "| y =",
+    "accept": [
+     -2
+    ]
+   }
+  ],
+  "tip": "Scheitelpunktform f(x) = (x − d)² + e hat den Scheitelpunkt S(d | e). Achte auf das Vorzeichen bei d.",
+  "sol": "<p>Aus (x − 2)² − 2 liest man d = 2 und e = −2 ab, also <b>S(2 | −2)</b>.</p>",
+  "points": 1
+ },
+ {
+  "nr": "5d",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "q(x) = −(x − 2)² − 2. Geben Sie an, wie viele gemeinsame Punkte die Parabeln p und q haben. Begründen Sie ohne Rechnung.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "Anzahl gemeinsamer Punkte:",
+    "accept": [
+     1
+    ]
+   }
+  ],
+  "tip": "Vergleiche die Scheitelpunkte und die Öffnung. Was bewirkt das Minus vor der Klammer?",
+  "sol": "<p>Beide Parabeln haben denselben Scheitelpunkt S(2 | −2). p ist nach oben geöffnet, q wegen des Minuszeichens nach unten. Sie berühren sich also nur im Scheitelpunkt und haben <b>genau einen</b> gemeinsamen Punkt.</p>",
+  "points": 3
+ },
+ {
+  "nr": "6a",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Würfel A hat die Zahlen 1, 1, 2, 2, 4, 5. Würfel B hat die Zahlen 1, 1, 2, 3, 3, 3.<br>Geben Sie für Würfel A die Wahrscheinlichkeit an, eine 2 zu würfeln.",
+  "parts": [
+   {
+    "type": "num",
+    "accept": [
+     0.3333333333333333,
+     0.33,
+     33.33,
+     33.3,
+     33
+    ],
+    "tol": 0.004
+   }
+  ],
+  "tip": "Laplace: P = Anzahl günstiger Ergebnisse : Anzahl aller Ergebnisse",
+  "sol": "<p class=\"calc\">Auf Würfel A steht die 2 zweimal.<br>P(2) = 2/6 = <b>1/3</b> ≈ 33,3 %</p>",
+  "alt": "Auch richtig: 2/6, 0,33 oder 33,3 %"
+ },
+ {
+  "nr": "6b",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Erst Würfel A, dann Würfel B. Betrachtet wird gerade oder ungerade.<br>Ergänzen Sie die Wahrscheinlichkeiten im Baumdiagramm und ermitteln Sie die Wahrscheinlichkeit, dass beide Würfel eine ungerade Zahl zeigen.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "A ungerade:",
+    "accept": [
+     0.5
+    ],
+    "tol": 0.004
+   },
+   {
+    "type": "num",
+    "label": "nach A gerade, B ungerade:",
+    "accept": [
+     0.8333333333333334
+    ],
+    "tol": 0.004
+   },
+   {
+    "type": "num",
+    "label": "nach A ungerade, B gerade:",
+    "accept": [
+     0.16666666666666666
+    ],
+    "tol": 0.004
+   },
+   {
+    "type": "num",
+    "label": "nach A ungerade, B ungerade:",
+    "accept": [
+     0.8333333333333334
+    ],
+    "tol": 0.004
+   },
+   {
+    "type": "num",
+    "label": "P(beide ungerade) =",
+    "accept": [
+     0.4166666666666667,
+     0.42,
+     41.67,
+     41.7,
+     42
+    ],
+    "tol": 0.004
+   }
+  ],
+  "tip": "An jeder Verzweigung ergeben die Wahrscheinlichkeiten zusammen 1. Pfadregel: entlang des Pfades multiplizieren.",
+  "sol": "<p class=\"calc\">A: gerade sind 2, 2, 4 → 3/6; ungerade 1, 1, 5 → <b>3/6</b><br>B: gerade nur die 2 → 1/6; ungerade → <b>5/6</b><br>Die Äste bei B sind nach beiden A-Ergebnissen gleich: <b>5/6</b>, <b>1/6</b>, <b>5/6</b><br>P(u, u) = 3/6 · 5/6 = 15/36 = <b>5/12 ≈ 41,7 %</b></p>",
+  "alt": "Auch richtig: 15/36, 0,42 oder 41,67 %",
+  "points": 4
+ },
+ {
+  "nr": "6c",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Bestimmen Sie die Wahrscheinlichkeit für das Ereignis E: „Es wird nicht zweimal eine gerade Zahl gewürfelt.“",
+  "parts": [
+   {
+    "type": "num",
+    "label": "P(E) =",
+    "accept": [
+     0.9166666666666666,
+     0.92,
+     91.67,
+     91.7,
+     92
+    ],
+    "tol": 0.004
+   }
+  ],
+  "tip": "Gegenereignis: P(E) = 1 − P(zweimal gerade)",
+  "sol": "<p class=\"calc\">P(g, g) = 3/6 · 1/6 = 3/36 = 1/12<br>P(E) = 1 − 1/12 = <b>11/12 ≈ 91,7 %</b></p>",
+  "alt": "Auch richtig: 33/36, 0,92 oder 91,67 %",
+  "points": 2
+ },
+ {
+  "nr": "6d",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Eine Zahl auf Würfel B wird geändert, sodass „Die Summe der Zahlen ist 2.“ mit der Wahrscheinlichkeit 1/6 eintritt.<br>Kontrolle deiner Beschriftung:",
+  "parts": [
+   {
+    "type": "num",
+    "label": "So viele Einsen hat Würfel B (neu):",
+    "accept": [
+     3
+    ]
+   },
+   {
+    "type": "num",
+    "label": "P(Einser bei B neu) =",
+    "accept": [
+     0.5
+    ],
+    "tol": 0.004
+   }
+  ],
+  "tip": "Summe 2 geht nur mit 1 + 1. Bei Würfel A ist P(1) = 2/6. Womit musst du 2/6 malnehmen, um 1/6 zu erhalten?",
+  "sol": "<p class=\"calc\">P(Summe 2) = P(A: 1) · P(B: 1)<br>1/6 = 2/6 · P(B: 1)<br>P(B: 1) = 1/2 = 3/6<br>Würfel B braucht also <b>drei Einsen</b>. Eine 2 oder eine 3 wird durch eine 1 ersetzt.<br>Probe: 2/6 · 3/6 = 6/36 = 1/6</p>",
+  "points": 2
+ },
+ {
+  "nr": "7a",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Can zahlt 2026 monatlich 650 €. Die Miete steigt jedes Jahr um 1,9 %.<br>Vervollständigen Sie die Tabelle.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "2026:",
+    "unit": "€",
+    "accept": [
+     650
+    ]
+   },
+   {
+    "type": "num",
+    "label": "2029:",
+    "unit": "€",
+    "accept": [
+     687.75,
+     687.76
+    ],
+    "tol": 0.011
+   }
+  ],
+  "tip": "Wachstumsfaktor q = 1 + 1,9 % = 1,019. Jedes Jahr wird mit 1,019 multipliziert.",
+  "sol": "<p class=\"calc\">2026: <b>650,00 €</b> (Startwert)<br>2029: 674,93 € · 1,019 ≈ <b>687,75 €</b></p>",
+  "points": 2
+ },
+ {
+  "nr": "7b",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Welcher Graph (A, B oder C) passt zur Entwicklung der Miete? Begründen Sie für die beiden anderen Graphen, warum sie nicht passen.",
+  "parts": [
+   {
+    "type": "mc",
+    "options": [
+     "Graph A",
+     "Graph B",
+     "Graph C"
+    ],
+    "correct": 1
+   }
+  ],
+  "tip": "Wo muss der Graph auf der Hochachse beginnen? Wächst die Miete jedes Jahr um den gleichen Betrag?",
+  "sol": "<p><b>Graph B</b> passt: Er beginnt bei 650 € und wird immer steiler, weil jedes Jahr 1,9 % vom gestiegenen Wert dazukommen.</p><p>Graph A beginnt bei 0 €, die Miete startet aber bei 650 €.</p><p>Graph C ist eine Gerade. Dann würde die Miete jedes Jahr um den gleichen Betrag steigen, das ist lineares Wachstum.</p>",
+  "points": 3
+ },
+ {
+  "nr": "7c",
+  "src": "Prüfung 2025/26 (FOR)",
+  "q": "Stellen Sie eine Funktionsgleichung auf, mit der die monatliche Miete für eine beliebige Anzahl von Jahren berechnet werden kann. Ermitteln Sie die monatliche Miete im Jahr 2040.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "Wachstumsfaktor in f(x) = 650 · q<sup>x</sup>: q =",
+    "accept": [
+     1.019
+    ]
+   },
+   {
+    "type": "num",
+    "label": "Miete 2040:",
+    "unit": "€",
+    "accept": [
+     845.96,
+     846
+    ],
+    "tol": 0.011
+   }
+  ],
+  "tip": "Exponentielles Wachstum: f(x) = a · q<sup>x</sup>. a ist der Startwert, x die Anzahl der Jahre seit 2026.",
+  "sol": "<p class=\"calc\">f(x) = 650 · 1,019<sup>x</sup> &nbsp;(x = Jahre nach 2026)<br>2040 − 2026 = 14<br>f(14) = 650 · 1,019<sup>14</sup><br>f(14) ≈ <b>845,96 €</b></p>",
+  "points": 3
+ }
+];
+
+const LOB = ["Hervorragend, das sitzt!", "Gut gemacht, nur noch wenige Lücken.", "Ein solider Anfang. Wiederhole die Aufgaben, die noch nicht geklappt haben.", "Hier lohnt sich noch Übung. Nutze die Tipps und Lösungsvorschläge."];
+
+const TOTAL = T.reduce((s,t)=>s+(t.points||t.parts.length),0);
+const state = T.map(t=>({checked:false, ok:t.parts.map(()=>false), mc:t.parts.map(()=>null)}));
+
+function parseNum(raw){
+  if(!raw) return NaN;
+  let s = raw.toLowerCase().replace(/\s+/g,"").replace(/[−–]/g,"-")
+    .replace(/^[a-zα-ω]+[0-9]*=/,"")
+    .replace(/[^\d.,\/-].*$/,"")
+    .replace(",",".");
+  if(/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)){ const [a,b]=s.split("/").map(Number); return a/b; }
+  return /^-?\d*\.?\d+$/.test(s) ? Number(s) : NaN;
+}
+function normText(raw){
+  return (raw||"").toLowerCase().trim().replace(/\s+/g," ").replace(/[.!?;:,"„“']/g,"");
+}
+
+function render(){
+  const box = document.getElementById("tasks");
+  box.innerHTML = "";
+  T.forEach((t,i)=>{
+    const el = document.createElement("article");
+    el.className = "task"; el.id = "t"+i;
+    let html = `<div class="head"><span class="num">Aufgabe ${t.nr||i+1}</span><span class="src">${t.src||""}</span></div>
+      <div class="q">${t.q}</div>${t.fig?`<div>${t.fig}</div>`:""}`;
+    t.parts.forEach((p,j)=>{
+      if(p.type==="num" || p.type==="text"){
+        html += `<div class="field"><label for="in${i}_${j}">${p.label||"Antwort:"}</label>
+          <input type="text" ${p.type==="num"?'':'class="wide"'} autocomplete="off" autocapitalize="off" spellcheck="false" id="in${i}_${j}">
+          ${p.unit?`<span class="unit">${p.unit}</span>`:""}</div>`;
+      } else {
+        html += `<div class="mc" role="group" aria-label="Antwortmöglichkeiten">${p.options.map((o,k)=>
+          `<button type="button" aria-pressed="false" data-i="${i}" data-j="${j}" data-k="${k}">${o}</button>`).join("")}</div>`;
+      }
+    });
+    html += `<div class="actions">
+        <button class="btn" type="button" data-act="check" data-i="${i}">Prüfen</button>
+        ${t.tip?`<button class="btn ghost" type="button" data-act="tip" data-i="${i}">Tipp</button>`:""}
+        <button class="btn ghost ws" type="button" data-act="ws" data-i="${i}">💡 Wissensspeicher</button>
+        <button class="btn ghost" type="button" data-act="sol" data-i="${i}" disabled title="Erst nach dem Prüfen verfügbar">Lösungsvorschlag</button>
+      </div>
+      <div class="fb" id="fb${i}" aria-live="polite"></div>
+      ${t.tip?`<div class="box tip" id="tip${i}" hidden>💡 ${t.tip}</div>`:""}
+      <div class="box sol" id="sol${i}" hidden><h4>Lösungsvorschlag</h4>${t.sol}${t.alt?`<div class="alt">${t.alt}</div>`:""}</div>`;
+    el.innerHTML = html;
+    box.appendChild(el);
+  });
+}
+
+function check(i){
+  const t=T[i], st=state[i];
+  let allOk=true, anyEmpty=false;
+  t.parts.forEach((p,j)=>{
+    let ok=false;
+    if(p.type==="num" || p.type==="text"){
+      const inp=document.getElementById(`in${i}_${j}`);
+      if(inp.value.trim()==="") anyEmpty=true;
+      if(p.type==="num"){
+        const v=parseNum(inp.value), tol=p.tol||1e-6;
+        ok = !isNaN(v) && p.accept.some(a=>Math.abs(a-v)<=tol);
+      } else {
+        const v=normText(inp.value);
+        ok = v!=="" && p.accept.some(a=>normText(a)===v);
+      }
+      inp.classList.remove("ok","no"); if(inp.value.trim()!=="") inp.classList.add(ok?"ok":"no");
+    } else {
+      const sel=st.mc[j];
+      if(sel===null) anyEmpty=true;
+      ok = sel===p.correct;
+      document.querySelectorAll(`#t${i} .mc button[data-j="${j}"]`).forEach(b=>{
+        b.classList.remove("ok","no");
+        if(+b.dataset.k===sel) b.classList.add(ok?"ok":"no");
+      });
+    }
+    st.ok[j]=ok; if(!ok) allOk=false;
+  });
+  const fb=document.getElementById("fb"+i);
+  if(anyEmpty && !allOk){ fb.className="fb no"; fb.textContent="Trage zuerst eine Antwort ein oder wähle eine aus."; return; }
+  st.checked=true;
+  fb.className="fb "+(allOk?"ok":"no");
+  if(allOk) fb.textContent="✓ Richtig! Vergleiche trotzdem deinen Weg mit dem Lösungsvorschlag.";
+  else if(st.ok.some(Boolean)) fb.textContent="Teilweise richtig. Prüfe die rot markierte Antwort noch einmal.";
+  else fb.textContent="✗ Noch nicht richtig. Schau dir den Tipp an und versuche es noch einmal.";
+  const sb=document.querySelector(`#t${i} [data-act=sol]`); sb.disabled=false; sb.removeAttribute("title");
+  document.getElementById("t"+i).classList.toggle("done",allOk);
+  updateScore();
+}
+
+function points(i){
+  const t=T[i], ok=state[i].ok;
+  if(t.points) return ok.every(Boolean)?t.points:0;
+  return ok.filter(Boolean).length;
+}
+function updateScore(){
+  const s=T.reduce((a,_,i)=>a+points(i),0);
+  document.getElementById("score").textContent=`${s} von ${TOTAL} Punkten`;
+  document.getElementById("meter").style.width=(s/TOTAL*100)+"%";
+  return s;
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.closest(".mc")){
+    const i=+b.dataset.i, j=+b.dataset.j, k=+b.dataset.k;
+    state[i].mc[j]=k;
+    b.parentElement.querySelectorAll("button").forEach(x=>{x.setAttribute("aria-pressed",x===b?"true":"false"); x.classList.remove("ok","no");});
+    return;
+  }
+  const i=+b.dataset.i;
+  if(b.dataset.act==="check") check(i);
+  if(b.dataset.act==="tip"){ const t=document.getElementById("tip"+i); t.hidden=!t.hidden; }
+  if(b.dataset.act==="sol"){ const s=document.getElementById("sol"+i); s.hidden=!s.hidden; b.textContent=s.hidden?"Lösungsvorschlag":"Lösung ausblenden"; }
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter" && e.target.matches("input[type=text]")){ check(+e.target.id.slice(2).split("_")[0]); }
+});
+
+document.getElementById("evalBtn").addEventListener("click",()=>{
+  const s=updateScore();
+  const open=[], wrong=[];
+  T.forEach((t,i)=>{ if(!state[i].checked) open.push(t.nr||i+1); else if(points(i)<(t.points||t.parts.length)) wrong.push(t.nr||i+1); });
+  const pct=Math.round(s/TOTAL*100);
+  let msg=`Du hast <b>${s} von ${TOTAL} Punkten</b> erreicht (${pct} %). `;
+  msg += pct>=90?LOB[0]:pct>=70?LOB[1]:pct>=50?LOB[2]:LOB[3];
+  if(wrong.length) msg+=`<br>Noch einmal ansehen: Aufgabe ${wrong.join(", ")}.`;
+  if(open.length) msg+=`<br>Noch nicht bearbeitet: Aufgabe ${open.join(", ")}.`;
+  document.getElementById("endText").innerHTML=msg;
+});
+
+document.getElementById("reset").addEventListener("click",()=>{
+  if(!confirm("Alle Eingaben löschen und neu beginnen?")) return;
+  state.forEach(s=>{s.checked=false; s.ok=s.ok.map(()=>false); s.mc=s.mc.map(()=>null);});
+  render(); updateScore();
+  document.getElementById("endText").textContent="Bearbeite die Aufgaben und klicke dann hier auf „Auswerten“.";
+  window.scrollTo(0,0);
+});
+
+render(); updateScore();
+
+const WS = {"1": {"titel": "Basisaufgaben", "karten": [{"titel": "Prozentrechnung", "zu": "a", "html": "Prozentwert W = G · p %<br>30 % = 30/100 = 0,3", "bild": ""}, {"titel": "Anteile", "zu": "b", "html": "Anteil = markierte Teile : gleich große Teile<br>Kreis: 1/2 ≙ 180°, 1/3 ≙ 120°, 1/4 ≙ 90°", "bild": ""}, {"titel": "Vierecke", "zu": "c, i", "html": "<b>Trapez:<\/b> ein Paar paralleler Seiten<br><b>Parallelogramm:<\/b> gegenüberliegende Seiten parallel, gegenüberliegende Winkel gleich groß, benachbarte Winkel zusammen 180°", "bild": ""}, {"titel": "Längeneinheiten", "zu": "d", "html": "1 m = 10 dm = 100 cm = 1000 mm<br>Zum Vergleichen in dieselbe Einheit umrechnen.", "bild": ""}, {"titel": "Quadratische Funktion", "zu": "e", "html": "y = a · x²: erst x quadrieren, dann mal a<br>(−2)² = (−2) · (−2) = 4", "bild": ""}, {"titel": "Würfel und Rechteck", "zu": "f, h", "html": "Würfel: V = a · a · a = a³<br>Rechteck: u = 2 · a + 2 · b, A = a · b", "bild": ""}, {"titel": "Terme berechnen", "zu": "g", "html": "Zahl für x einsetzen, Klammer zuerst<br>Minus mal Minus ergibt Plus, Plus mal Minus ergibt Minus.", "bild": ""}, {"titel": "Satz des Pythagoras", "zu": "j", "html": "Im rechtwinkligen Dreieck gilt <b>a² + b² = c²<\/b>.<br>c ist die Hypotenuse, sie liegt dem rechten Winkel gegenüber.", "bild": "<svg width=\"96\" height=\"66\" viewBox=\"0 0 96 66\"><polygon points=\"6,52 86,52 86,6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.2\"/>\n<path d=\"M78,52 v-8 h8\" fill=\"none\" stroke=\"#333\"/><circle cx=\"82.5\" cy=\"48\" r=\"1\" fill=\"#333\"/>\n<text x=\"38\" y=\"25\" font-size=\"10\" font-style=\"italic\">c<\/text>\n<text x=\"89\" y=\"32\" font-size=\"10\" font-style=\"italic\">a<\/text><text x=\"44\" y=\"63\" font-size=\"10\" font-style=\"italic\">b<\/text><\/svg>"}]}, "2": {"titel": "Turm", "karten": [{"titel": "Zylinder", "zu": "a", "html": "Volumen V = π · r² · h", "bild": ""}, {"titel": "Kegel, Mantelfläche", "zu": "b", "html": "M = π · r · s (s = Mantellinie)<br>Das Dach ist nur die Mantelfläche, ohne Grundfläche.", "bild": "<svg width=\"70\" height=\"66\" viewBox=\"0 0 70 66\"><ellipse cx=\"35\" cy=\"56\" rx=\"28\" ry=\"7\" fill=\"none\" stroke=\"#333\"/>\n<path d=\"M7,56 L35,6 L63,56\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.2\"/><path d=\"M35,6 V56 H63\" fill=\"none\" stroke=\"#333\" stroke-dasharray=\"3 2\"/>\n<path d=\"M35,50 h6 v6\" fill=\"none\" stroke=\"#333\"/><text x=\"37\" y=\"34\" font-size=\"9\" font-style=\"italic\">h<\/text>\n<text x=\"46\" y=\"53\" font-size=\"9\" font-style=\"italic\">r<\/text><text x=\"52\" y=\"28\" font-size=\"9\" font-style=\"italic\">s<\/text><\/svg>"}, {"titel": "Kegelhöhe", "zu": "c", "html": "Höhe h, Radius r und Mantellinie s bilden ein rechtwinkliges Dreieck:<br><b>h² + r² = s²<\/b> (s ist die Hypotenuse)", "bild": ""}, {"titel": "Kegel, Volumen", "zu": "d", "html": "V = 1/3 · π · r² · h<br>Beim Quadrieren zählt der Faktor mit: (3r)² = 9r²", "bild": ""}]}, "3": {"titel": "Benzinpreise", "karten": [{"titel": "Spannweite", "zu": "a", "html": "Spannweite = größter Wert − kleinster Wert", "bild": ""}, {"titel": "Arithmetisches Mittel", "zu": "b", "html": "Mittelwert = Summe aller Werte : Anzahl der Werte", "bild": ""}, {"titel": "Prozentuale Änderung", "zu": "c", "html": "p % = (neuer Wert − alter Wert) : alter Wert<br>Grundwert ist immer der alte Wert.", "bild": ""}, {"titel": "Säulendiagramm", "zu": "d, e", "html": "Höhe der Säule an der Hochachse ablesen.<br>Beginnt die Hochachse nicht bei 0, wirken Unterschiede größer, als sie sind.", "bild": ""}]}, "4": {"titel": "Viereck", "karten": [{"titel": "Satz des Pythagoras", "zu": "a", "html": "Im rechtwinkligen Dreieck: <b>a² + b² = c²<\/b><br>Kathete gesucht: a² = c² − b²", "bild": "<svg width=\"96\" height=\"66\" viewBox=\"0 0 96 66\"><polygon points=\"6,52 86,52 86,6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.2\"/>\n<path d=\"M78,52 v-8 h8\" fill=\"none\" stroke=\"#333\"/><circle cx=\"82.5\" cy=\"48\" r=\"1\" fill=\"#333\"/>\n<text x=\"38\" y=\"25\" font-size=\"10\" font-style=\"italic\">c<\/text>\n<text x=\"89\" y=\"32\" font-size=\"10\" font-style=\"italic\">a<\/text><text x=\"44\" y=\"63\" font-size=\"10\" font-style=\"italic\">b<\/text><\/svg>"}, {"titel": "Sinus, Kosinus, Tangens", "zu": "b, c", "html": "Nur im rechtwinkligen Dreieck:<br>sin α = GK : Hyp &nbsp; cos α = AK : Hyp &nbsp; tan α = GK : AK<br>GK = Gegenkathete, AK = Ankathete", "bild": "<svg width=\"120\" height=\"64\" viewBox=\"0 0 120 64\"><polygon points=\"8,54 104,54 104,8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.2\"/>\n<path d=\"M96,54 v-8 h8\" fill=\"none\" stroke=\"#333\"/><path d=\"M24,54 A16,16 0 0 0 22.5,47\" fill=\"none\" stroke=\"#333\"/>\n<text x=\"27\" y=\"51\" font-size=\"9\">α<\/text><text x=\"36\" y=\"26\" font-size=\"8.5\">Hypotenuse<\/text>\n<text x=\"40\" y=\"63\" font-size=\"8.5\">Ankathete<\/text><text x=\"106\" y=\"30\" font-size=\"8.5\">GK<\/text><\/svg>"}, {"titel": "Parallelogramm", "zu": "", "html": "Gegenüberliegende Seiten sind parallel und gleich lang. Die Höhe steht senkrecht auf der Grundseite.", "bild": ""}]}, "5": {"titel": "Funktionen", "karten": [{"titel": "Lineare Funktion", "zu": "a", "html": "f(x) = m · x + n<br>n: Schnittpunkt mit der y-Achse (0 | n)<br>m: Steigung, 1 nach rechts und m nach oben (m &lt; 0: nach unten)", "bild": ""}, {"titel": "Punktprobe", "zu": "b", "html": "x-Wert des Punktes einsetzen.<br>Kommt der y-Wert heraus, liegt der Punkt auf dem Graphen.", "bild": ""}, {"titel": "Scheitelpunktform", "zu": "c", "html": "f(x) = (x − d)² + e &nbsp;→&nbsp; S(d | e)<br>Vorsicht: (x − 2)² bedeutet d = 2, (x + 2)² bedeutet d = −2.", "bild": ""}, {"titel": "Öffnung der Parabel", "zu": "d", "html": "f(x) = −(x − d)² + e: Minus vor der Klammer, Parabel ist nach unten geöffnet (an der Parallelen zur x-Achse durch S gespiegelt).", "bild": ""}]}, "6": {"titel": "Würfel", "karten": [{"titel": "Laplace-Wahrscheinlichkeit", "zu": "a", "html": "P = Anzahl günstiger Ergebnisse : Anzahl aller Ergebnisse", "bild": ""}, {"titel": "Baumdiagramm", "zu": "b", "html": "An jeder Verzweigung ergeben die Wahrscheinlichkeiten zusammen 1.<br><b>Pfadregel:<\/b> entlang eines Pfades multiplizieren<br><b>Summenregel:<\/b> mehrere Pfade addieren", "bild": ""}, {"titel": "Gegenereignis", "zu": "c", "html": "P(nicht E) = 1 − P(E)<br>„nicht zweimal gerade“ ist alles außer (gerade, gerade).", "bild": ""}, {"titel": "Rückwärts rechnen", "zu": "d", "html": "Erst überlegen, welche Kombinationen zum Ereignis führen. Dann die Pfadregel als Gleichung nutzen und die fehlende Wahrscheinlichkeit bestimmen.", "bild": ""}]}, "7": {"titel": "Mietkosten", "karten": [{"titel": "Prozentuales Wachstum", "zu": "a", "html": "Wachstumsfaktor q = 1 + p/100<br>1,9 % mehr: q = 1,019. Jedes Jahr mit q multiplizieren.", "bild": ""}, {"titel": "Graphen vergleichen", "zu": "b", "html": "Startwert: Wo beginnt der Graph auf der Hochachse?<br>Linear: jedes Jahr gleicher Betrag dazu, Gerade<br>Exponentiell: jedes Jahr gleicher Prozentsatz dazu, Graph wird immer steiler", "bild": ""}, {"titel": "Exponentialfunktion", "zu": "c", "html": "f(x) = a · q<sup>x<\/sup><br>a = Startwert, q = Wachstumsfaktor, x = Anzahl der Jahre seit dem Start", "bild": ""}]}};
+const NIV = "FOR";
+function wsKarte(c, hl){
+  const zu = c.zu ? ` <span class="zu">zu ${c.zu})</span>` : "";
+  return `<div class="karte${hl?" hl":""}"><div class="kt">${c.titel}${zu}</div>${c.bild?`<div class="bild">${c.bild}</div>`:""}<div>${c.html}</div></div>`;
+}
+function zeigeWs(nr, teil){
+  const body=document.getElementById("wsBody"), f=document.getElementById("wsFilter");
+  const nrs = Object.keys(WS);
+  f.innerHTML = `<button type="button" data-ws="" aria-pressed="${nr?"false":"true"}">Alle</button>` +
+    nrs.map(n=>`<button type="button" data-ws="${n}" aria-pressed="${n===nr?"true":"false"}">Aufgabe ${n}</button>`).join("");
+  const liste = nr ? [nr] : nrs;
+  body.innerHTML = liste.map(n=>{
+    const ks = WS[n].karten.map(c=>{
+      const teile = (c.zu||"").split(",").map(s=>s.trim());
+      return wsKarte(c, teil && teile.includes(teil));
+    }).join("");
+    return `<div class="wsg"><h4>Aufgabe ${n}: ${WS[n].titel}</h4><div class="wsk">${ks}</div></div>`;
+  }).join("");
+  document.getElementById("calcPanel").hidden=true;
+  const p=document.getElementById("wsPanel"); p.hidden=false; p.scrollTop=0;
+  const hl=body.querySelector(".karte.hl"); if(hl) hl.scrollIntoView({block:"nearest"});
+}
+
+/* Taschenrechner */
+let cExpr="", cLast=null, lastInput=null;
+const KEYS=[["C","cl"],["(","op"],[")","op"],["⌫","cl"],["÷","op"],
+            ["sin","fn"],["7",""],["8",""],["9",""],["×","op"],
+            ["cos","fn"],["4",""],["5",""],["6",""],["−","op"],
+            ["tan","fn"],["1",""],["2",""],["3",""],["+","op"],
+            ["√","fn"],["x²","fn"],["xʸ","fn"],["π","fn"],["Ans","fn"],
+            ["sin⁻¹","fn"],["cos⁻¹","fn"],["tan⁻¹","fn"],["0",""],[",",""],
+            ["%","fn"],["1/x","fn"],["(−)","fn"],["=","eq"]];
+function fmt(v){
+  if(!isFinite(v)) return "Fehler";
+  let s = Math.abs(v)>=1e12||(Math.abs(v)<1e-9&&v!==0) ? v.toExponential(6) : String(+v.toPrecision(12));
+  return s.replace(".",",");
+}
+function evalExpr(e){
+  let s=e.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/,/g,".")
+    .replace(/π/g,"(PI)").replace(/²/g,"**2").replace(/\^/g,"**").replace(/Ans/g,"(ANS)")
+    .replace(/sin⁻¹\(/g,"ASIN(").replace(/cos⁻¹\(/g,"ACOS(").replace(/tan⁻¹\(/g,"ATAN(")
+    .replace(/sin\(/g,"SIN(").replace(/cos\(/g,"COS(").replace(/tan\(/g,"TAN(").replace(/√\(/g,"SQRT(")
+    .replace(/%/g,"/100");
+  // fehlende schließende Klammern ergänzen
+  const off=(s.match(/\(/g)||[]).length-(s.match(/\)/g)||[]).length; if(off>0) s+=")".repeat(off);
+  // implizites Mal: 2(…), 2PI, )(
+  s=s.replace(/(\d|\))\s*(\(|PI|ANS|SIN|COS|TAN|ASIN|ACOS|ATAN|SQRT)/g,"$1*$2");
+  if(!/^[0-9+\-*/().\sA-Z]*$/.test(s.replace(/\b(PI|ANS|SIN|COS|TAN|ASIN|ACOS|ATAN|SQRT)\b/g,""))) return NaN;
+  if(/[A-Z]/.test(s.replace(/\b(PI|ANS|SIN|COS|TAN|ASIN|ACOS|ATAN|SQRT)\b/g,""))) return NaN;
+  const D=Math.PI/180;
+  try{
+    const f=new Function("PI","ANS","SIN","COS","TAN","ASIN","ACOS","ATAN","SQRT","return ("+s+");");
+    return f(Math.PI, cLast??0, x=>Math.sin(x*D), x=>Math.cos(x*D), x=>Math.tan(x*D),
+             x=>Math.asin(x)/D, x=>Math.acos(x)/D, x=>Math.atan(x)/D, Math.sqrt);
+  }catch(err){ return NaN; }
+}
+function cShow(){
+  document.getElementById("cExpr").textContent=cExpr;
+  if(cExpr===""){ document.getElementById("cRes").textContent = cLast===null?"0":fmt(cLast); return; }
+  const v=evalExpr(cExpr);
+  document.getElementById("cRes").textContent = isNaN(v)?"…":"= "+fmt(v);
+}
+function cPress(k){
+  const ops="+−×÷";
+  if(k==="C"){ cExpr=""; }
+  else if(k==="⌫"){ cExpr=cExpr.replace(/(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|√\(|Ans|.)$/,""); }
+  else if(k==="="){ const v=evalExpr(cExpr); if(!isNaN(v)&&isFinite(v)){ cLast=v; cExpr=""; } else { document.getElementById("cRes").textContent="Fehler"; return; } }
+  else if(["sin","cos","tan","sin⁻¹","cos⁻¹","tan⁻¹","√"].includes(k)){ cExpr+=k+"("; }
+  else if(k==="x²"){ cExpr+="²"; } else if(k==="xʸ"){ cExpr+="^"; }
+  else if(k==="1/x"){ cExpr = "1÷("+(cExpr||"Ans")+")"; }
+  else if(k==="(−)"){ cExpr+="−"; }
+  else { if(cExpr===""&&cLast!==null&&ops.includes(k)) cExpr="Ans"; cExpr+=k; }
+  cShow();
+}
+document.getElementById("cKeys").innerHTML = KEYS.map(([k,c])=>`<button type="button" class="${c}" data-ck="${k}">${k}</button>`).join("");
+document.getElementById("cKeys").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) cPress(b.dataset.ck); });
+document.getElementById("cTake").addEventListener("click",()=>{
+  let v = cExpr!=="" ? evalExpr(cExpr) : cLast;
+  if(v===null||isNaN(v)) return;
+  if(!lastInput){ alert("Tippe zuerst in ein Antwortfeld, dann noch einmal hier."); return; }
+  lastInput.value = fmt(+v.toFixed(4)); document.getElementById("calcPanel").hidden=true; lastInput.focus();
+});
+document.addEventListener("focusin",e=>{ if(e.target.matches(".task input[type=text]")) lastInput=e.target; });
+document.getElementById("openCalc").addEventListener("click",()=>{ document.getElementById("wsPanel").hidden=true; const p=document.getElementById("calcPanel"); p.hidden=!p.hidden; cShow(); });
+document.getElementById("openWs").addEventListener("click",()=>{ const p=document.getElementById("wsPanel"); if(!p.hidden){p.hidden=true;return;} zeigeWs("",""); });
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-close]"); if(c){ document.getElementById(c.dataset.close).hidden=true; return; }
+  const f=e.target.closest("[data-ws]"); if(f){ zeigeWs(f.dataset.ws,""); return; }
+  const w=e.target.closest("[data-act=ws]"); if(w){ const nr=T[+w.dataset.i].nr||""; zeigeWs(nr.replace(/[a-z]/g,""), nr.replace(/\d/g,"")); }
+});
+document.addEventListener("keydown",e=>{
+  if(document.getElementById("calcPanel").hidden || e.target.matches("input,textarea")) return;
+  const map={"*":"×","/":"÷","-":"−","Enter":"=","Backspace":"⌫","Escape":"C",".":",","^":"xʸ"};
+  const k = map[e.key] || e.key;
+  if(/^[0-9()+,]$/.test(k) || ["×","÷","−","=","⌫","C","xʸ"].includes(k)){ e.preventDefault(); cPress(k); }
+});
+
+</script>
+</body>
+</html>
